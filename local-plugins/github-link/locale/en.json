@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "GitHub link",
+    "description": "Adds a GitHub action to the sidebar footer. When the sidebar is expanded, select GitHub to open github.com in your default browser. The action is hidden when the sidebar is collapsed, and browser launch failures are not reported."
+  }
+}

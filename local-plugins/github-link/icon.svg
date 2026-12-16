@@ -1,0 +1,11 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M20 7H29V16" stroke="url(#github-link-stroke)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28.5 7.5L17.5 18.5" stroke="url(#github-link-stroke)" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M25 19.5V27C25 28.1046 24.1046 29 23 29H9C7.89543 29 7 28.1046 7 27V13C7 11.8954 7.89543 11 9 11H16.5" stroke="url(#github-link-stroke)" stroke-width="3.5" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="github-link-stroke" x1="7" y1="29" x2="29" y2="7" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#36B7A1"/>
+      <stop offset="1" stop-color="#5590FF"/>
+    </linearGradient>
+  </defs>
+</svg>

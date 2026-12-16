@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "GitHub 链接",
+    "description": "在侧边栏底部添加 GitHub 操作。侧边栏展开时，点击 GitHub 即可在默认浏览器中打开 github.com；侧边栏收起时入口隐藏，浏览器启动失败时不会显示提示。"
+  }
+}
