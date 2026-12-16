@@ -29,6 +29,27 @@
 - 本地 bundle 以链接方式进入 profile。安装后不要移动或删除源目录；需要重命名目录时，先移除旧 bundle，再从新绝对路径重新安装，最后确认 slot 依然注册。
 - 插件的用户可见元数据也是功能的一部分：在 `locale/en.json` 和 `locale/zh.json` 中提供准确的 `meta.title` 和 `meta.description`，说明入口位置、用法、数据影响和限制；提供可辨识的 `icon.svg`，并在 README 或详情文档中写清限制。描述只能声称实际验证过的行为。
 
+## 目录结构
+
+本地小插件保持扁平，一个插件一个 bundle；不要把多个无关功能放进同一个包。最小结构：
+
+```text
+local-plugins/<plugin>/
+  package.json
+  cordis.patch.yml
+  index.js        # Host 入口；纯 UI 插件可以是空 apply
+  client.js       # 仅 UI 插件需要；注册 slot 和字典
+  locale/en.json
+  locale/zh.json
+  icon.svg
+  README.md
+```
+
+- 只有几个文件时，不要预先增加 `src/`、构建工具或共享包。`tests/` 在行为变复杂后加到插件根目录，不要放进 `src/__tests__`。
+- 需要拆分时，Host 入口放在 `src/`，Client 注册与组件放在 `src/client/`，真正共享的类型或纯函数才放 `src/shared/`；构建产物放 `lib/` 或 `dist/`，并让 `exports` 指向产物。
+- 不要让一个插件的 Client 在运行时 import 另一个插件的 Client 实现。共享库只有在多个插件确实需要时才单独建包。
+- `local-plugins/` 本身不会被自动遍历加载。每个子目录仍须作为独立 bundle 安装到 profile；目录存在不等于插件已启用。
+
 ## Host 侧规则
 
 - 函数插件使用 `export function apply(ctx)`，可选导出 `inject`、`Config`、`name`；服务类插件使用默认导出的 Service 类。两种形式不能混用。
