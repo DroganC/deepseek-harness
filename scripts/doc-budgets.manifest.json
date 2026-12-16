@@ -10,6 +10,7 @@
   "docs/architecture.md": { "target": 2400, "ceiling": 2410 },
   "docs/cordis-primer.md": { "target": 600, "ceiling": 600 },
   "docs/testing.md": { "target": 1300, "ceiling": 1350 },
+  "local-plugins/AGENTS.md": { "target": 500, "ceiling": 550 },
   "native/system/AGENTS.md": { "target": 500, "ceiling": 500 },
   "packages/AGENTS.md": { "target": 750, "ceiling": 750 },
   "packages/README.md": { "target": 1100, "ceiling": 1100 },
