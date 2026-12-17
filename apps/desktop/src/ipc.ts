@@ -8,6 +8,7 @@ import type { IpcMainInvokeEvent } from 'electron'
 import type { DesktopBrowserBridge } from '@deepseek-ai/dsh-client-ui-sidebar-browser/types'
 import type { DesktopFileDrag } from '@deepseek-ai/dsh-util-file-drag'
 import type { SharedTextureClientExport } from '@deepseek-ai/dsh-shared-texture/types'
+import type { CompanyLoginState } from './welcome-api.ts'
 
 /** IPC channel names kept private to the desktop application bundle. */
 export const DESKTOP_IPC = {
@@ -23,6 +24,7 @@ export const DESKTOP_IPC = {
   enterWorkspace: 'dsh-desktop:enter-workspace',
   onboardingActive: 'dsh-desktop:onboarding-active',
   onboardingApiKey: 'dsh-desktop:onboarding-api-key',
+  companyLoginSignOut: 'dsh-desktop:company-login-sign-out',
   bootFailed: 'dsh-desktop:boot-failed',
   browserAcquire: 'dsh-desktop:browser-acquire',
   browserRelease: 'dsh-desktop:browser-release',
@@ -110,6 +112,8 @@ export interface DshDesktopProductApi {
    * @returns `name=value` fields separated by `; `, with no hostname, user name, or serial number.
    */
   deviceInfo(): Promise<string>
+  /** End the company login session and return to the welcome window. */
+  readonly companyLogin: { signOut(): Promise<CompanyLoginState> }
   /**
    * Textures the Desktop Host presents in this window; see {@link SharedTextureClientExport}. Desktop-internal: frame
    * forwarding consumes it for the document's whole life, so plugins use frame forwarding instead.

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "公司账号登录",
+    "description": "用公司内部 HTTP 登录接口替换 DeepSeek 账号登录。登录接口返回的 name、email、token 作为欢迎窗登录态：token 保存在凭据记录中，并可以 Authorization: Bearer 头调用内部 API。内置 mock 仅用于本地开发。"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Company login",
+    "description": "Replaces DeepSeek account sign-in with the company HTTP login interface. The login response's name, email, and token become the welcome window's login state; the token is stored as a credential and can be sent as an Authorization: Bearer header to internal APIs. The bundled mock is for local development."
+  }
+}

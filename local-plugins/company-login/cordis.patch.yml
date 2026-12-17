@@ -1,0 +1,24 @@
+# Replace the DeepSeek account sign-in with the local company login bundle.
+- id: deepseek-account
+  disabled: true
+- id: llm-deepseek-account
+  disabled: true
+- id: ui-settings-account
+  disabled: true
+- id: ui-account-notifications
+  disabled: true
+- id: deepseek-chat-import
+  disabled: true
+- id: product-analytics
+  disabled: true
+- id: ui-settings-models
+  config:
+    credentialOnboarding: false
+
+- insert:
+    - id: company-login
+      name: '@local/dsh-company-login'
+      config:
+        loginUrl: http://127.0.0.1:43118/login
+        sessionUrl: http://127.0.0.1:43118/api/me
+        timeoutMs: 15000
